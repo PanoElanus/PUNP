@@ -1,0 +1,62 @@
+name = { }
+max_prise = {157}
+player = { }
+ST = {10}
+DX = {10}
+IQ = {10}
+HT = {10}
+ST_prise = {0}
+DX_prise = {0}
+IQ_prise = {0}
+HT_prise = {0}
+nedo_prise = {0}
+skill_prise = {6}
+preim_prise = {4}
+spel_prise = {12}
+bonus_prise = {0.0}
+prise = {22}
+main_praise = {0}
+DMG = {1к-2/1к}
+BL = {20}
+HP = {10}
+FP = {10}
+WILL = {10}
+PER = {10}
+BS = {5.0}
+MOVE = {5}
+HP_prise = {0}
+FP_prise = {0}
+WILL_prise = {0.0}
+PER_prise = {0}
+BS_prise = {0}
+MOVE_prise = {0}
+DMG_prise = {0}
+HP_now = {10}
+FP_now = {10}
+now_weight = {8}
+money = {0}
+inventary = { }
+note1 = { }
+note2 = { }
+spel = { }
+skill = {Кража ЛОВ-1 [1]
+Ловкость рук ЛОВ-1 [2]
+}
+preim = {Ловкость руки 💪🏼 👽 [1]
+}
+nedo = { }
+skill_list = {Кража
+Ловкость рук
+}
+preim_list = {Ловкость руки 💪🏼 👽
+}
+nedo_list = { }
+valuta = {Деньги}
+note1_name = {dawdd}
+note2_name = {wadaf}
+weight = {True}
+mag = {True}
+cange_DMG = {True}
+menu = {False}
+atr_prise = {40}
+info_true = {True}

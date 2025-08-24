@@ -1,0 +1,273 @@
+ - Traceback (most recent call last):
+  File "d:\reprisitoriy\NRI\person_list\main.py", line 732, in info_locate
+    i = self.skill_locate(com)
+  File "d:\reprisitoriy\NRI\person_list\main.py", line 798, in skill_locate
+    i = Skills.locate_skill(com)
+  File "d:\reprisitoriy\NRI\person_list\object.py", line 110, in locate_skill
+    n = Skills.open()
+  File "d:\reprisitoriy\NRI\person_list\object.py", line 71, in open
+    n = (open('./files/preim_name.txt', 'r', encoding='utf-8')).read().split(f'\n')
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: './files/preim_name.txt'
+
+
+ - Traceback (most recent call last):
+  File "d:\reprisitoriy\NRI\person_list\main.py", line 732, in info_locate
+    i = self.skill_locate(com)
+  File "d:\reprisitoriy\NRI\person_list\main.py", line 798, in skill_locate
+    i = Skills.locate_skill(com)
+  File "d:\reprisitoriy\NRI\person_list\object.py", line 110, in locate_skill
+    n = Skills.open()
+  File "d:\reprisitoriy\NRI\person_list\object.py", line 71, in open
+    n = (open('./files/preim_name.txt', 'r', encoding='utf-8')).read().split(f'\n')
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: './files/preim_name.txt'
+
+
+ - Traceback (most recent call last):
+  File "d:\reprisitoriy\NRI\person_list\main.py", line 821, in new_skill
+    i = self.skill_locate(com)
+  File "d:\reprisitoriy\NRI\person_list\main.py", line 798, in skill_locate
+    i = Skills.locate_skill(com)
+  File "d:\reprisitoriy\NRI\person_list\object.py", line 110, in locate_skill
+    n = Skills.open()
+  File "d:\reprisitoriy\NRI\person_list\object.py", line 71, in open
+    n = (open('./files/preim_name.txt', 'r', encoding='utf-8')).read().split(f'\n')
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: './files/preim_name.txt'
+
+
+ - Traceback (most recent call last):
+  File "d:\reprisitoriy\NRI\person_list\main.py", line 993, in new_nedo
+    i = self.nedo_locate(com)
+  File "d:\reprisitoriy\NRI\person_list\main.py", line 806, in nedo_locate
+    j = Nedo.locate_nedo(com)
+  File "d:\reprisitoriy\NRI\person_list\object.py", line 377, in locate_nedo
+    n = Nedo.show_all()
+  File "d:\reprisitoriy\NRI\person_list\object.py", line 431, in show_all
+    n = (open('./files/preim_name.txt', 'r', encoding='utf-8')).read().replace("'", '').split(f'\n')
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: './files/preim_name.txt'
+
+
+ - Traceback (most recent call last):
+  File "d:\reprisitoriy\NRI\person_list\main.py", line 732, in info_locate
+    i = self.skill_locate(com)
+  File "d:\reprisitoriy\NRI\person_list\main.py", line 798, in skill_locate
+    i = Skills.locate_skill(com)
+  File "d:\reprisitoriy\NRI\person_list\object.py", line 110, in locate_skill
+    n = Skills.open()
+  File "d:\reprisitoriy\NRI\person_list\object.py", line 71, in open
+    n = (open('./files/preim_name.txt', 'r', encoding='utf-8')).read().split(f'\n')
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: './files/preim_name.txt'
+
+
+ - Traceback (most recent call last):
+  File "d:\reprisitoriy\NRI\person_list\main.py", line 732, in info_locate
+    i = self.skill_locate(com)
+  File "d:\reprisitoriy\NRI\person_list\main.py", line 798, in skill_locate
+    i = Skills.locate_skill(com)
+  File "d:\reprisitoriy\NRI\person_list\object.py", line 110, in locate_skill
+    n = Skills.open()
+  File "d:\reprisitoriy\NRI\person_list\object.py", line 71, in open
+    n = (open('./files/preim_name.txt', 'r', encoding='utf-8')).read().split(f'\n')
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: './files/preim_name.txt'
+
+
+ - Traceback (most recent call last):
+  File "d:\reprisitoriy\NRI\person_list\main.py", line 732, in info_locate
+    i = self.skill_locate(com)
+  File "d:\reprisitoriy\NRI\person_list\main.py", line 798, in skill_locate
+    i = Skills.locate_skill(com)
+  File "d:\reprisitoriy\NRI\person_list\object.py", line 110, in locate_skill
+    n = Skills.open()
+  File "d:\reprisitoriy\NRI\person_list\object.py", line 71, in open
+    n = (open('./files/preim_name.txt', 'r', encoding='utf-8')).read().split(f'\n')
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: './files/preim_name.txt'
+
+
+ - Traceback (most recent call last):
+  File "d:\reprisitoriy\NRI\person_list\main.py", line 732, in info_locate
+    i = self.skill_locate(com)
+  File "d:\reprisitoriy\NRI\person_list\main.py", line 798, in skill_locate
+    i = Skills.locate_skill(com)
+  File "d:\reprisitoriy\NRI\person_list\object.py", line 110, in locate_skill
+    n = Skills.open()
+  File "d:\reprisitoriy\NRI\person_list\object.py", line 71, in open
+    n = (open('./files/preim_name.txt', 'r', encoding='utf-8')).read().split(f'\n')
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: './files/preim_name.txt'
+
+
+ - Traceback (most recent call last):
+  File "d:\reprisitoriy\NRI\person_list\main.py", line 732, in info_locate
+    i = self.skill_locate(com)
+  File "d:\reprisitoriy\NRI\person_list\main.py", line 798, in skill_locate
+    i = Skills.locate_skill(com)
+  File "d:\reprisitoriy\NRI\person_list\object.py", line 110, in locate_skill
+    n = Skills.open()
+  File "d:\reprisitoriy\NRI\person_list\object.py", line 71, in open
+    n = (open('./files/preim_name.txt', 'r', encoding='utf-8')).read().split(f'\n')
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: './files/preim_name.txt'
+
+
+ - Traceback (most recent call last):
+  File "d:\reprisitoriy\NRI\person_list\main.py", line 732, in info_locate
+    i = self.skill_locate(com)
+  File "d:\reprisitoriy\NRI\person_list\main.py", line 798, in skill_locate
+    i = Skills.locate_skill(com)
+  File "d:\reprisitoriy\NRI\person_list\object.py", line 110, in locate_skill
+    n = Skills.open()
+  File "d:\reprisitoriy\NRI\person_list\object.py", line 71, in open
+    n = (open('./files/preim_name.txt', 'r', encoding='utf-8')).read().split(f'\n')
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: './files/preim_name.txt'
+
+
+ - Traceback (most recent call last):
+  File "d:\reprisitoriy\NRI\person_list\main.py", line 732, in info_locate
+    i = self.skill_locate(com)
+  File "d:\reprisitoriy\NRI\person_list\main.py", line 798, in skill_locate
+    i = Skills.locate_skill(com)
+  File "d:\reprisitoriy\NRI\person_list\object.py", line 110, in locate_skill
+    n = Skills.open()
+  File "d:\reprisitoriy\NRI\person_list\object.py", line 71, in open
+    n = (open('./files/preim_name.txt', 'r', encoding='utf-8')).read().split(f'\n')
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: './files/preim_name.txt'
+
+
+ - Traceback (most recent call last):
+  File "d:\reprisitoriy\NRI\person_list\main.py", line 732, in info_locate
+    i = self.skill_locate(com)
+  File "d:\reprisitoriy\NRI\person_list\main.py", line 798, in skill_locate
+    i = Skills.locate_skill(com)
+  File "d:\reprisitoriy\NRI\person_list\object.py", line 110, in locate_skill
+    n = Skills.open()
+  File "d:\reprisitoriy\NRI\person_list\object.py", line 71, in open
+    n = (open('./files/preim_name.txt', 'r', encoding='utf-8')).read().split(f'\n')
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: './files/preim_name.txt'
+
+
+ - Traceback (most recent call last):
+  File "d:\reprisitoriy\NRI\person_list\main.py", line 732, in info_locate
+    i = self.skill_locate(com)
+  File "d:\reprisitoriy\NRI\person_list\main.py", line 798, in skill_locate
+    i = Skills.locate_skill(com)
+  File "d:\reprisitoriy\NRI\person_list\object.py", line 110, in locate_skill
+    n = Skills.open()
+  File "d:\reprisitoriy\NRI\person_list\object.py", line 71, in open
+    n = (open('./files/preim_name.txt', 'r', encoding='utf-8')).read().split(f'\n')
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: './files/preim_name.txt'
+
+
+ - Traceback (most recent call last):
+  File "d:\reprisitoriy\NRI\person_list\main.py", line 732, in info_locate
+    i = self.skill_locate(com)
+  File "d:\reprisitoriy\NRI\person_list\main.py", line 798, in skill_locate
+    i = Skills.locate_skill(com)
+  File "d:\reprisitoriy\NRI\person_list\object.py", line 110, in locate_skill
+    n = Skills.open()
+  File "d:\reprisitoriy\NRI\person_list\object.py", line 71, in open
+    n = (open('./files/preim_name.txt', 'r', encoding='utf-8')).read().split(f'\n')
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: './files/preim_name.txt'
+
+
+ - Traceback (most recent call last):
+  File "d:\reprisitoriy\NRI\person_list\main.py", line 732, in info_locate
+    i = self.skill_locate(com)
+  File "d:\reprisitoriy\NRI\person_list\main.py", line 798, in skill_locate
+    i = Skills.locate_skill(com)
+  File "d:\reprisitoriy\NRI\person_list\object.py", line 110, in locate_skill
+    n = Skills.open()
+  File "d:\reprisitoriy\NRI\person_list\object.py", line 71, in open
+    n = (open('./files/preim_name.txt', 'r', encoding='utf-8')).read().split(f'\n')
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: './files/preim_name.txt'
+
+
+ - Traceback (most recent call last):
+  File "d:\reprisitoriy\NRI\person_list\main.py", line 821, in new_skill
+    i = self.skill_locate(com)
+  File "d:\reprisitoriy\NRI\person_list\main.py", line 798, in skill_locate
+    i = Skills.locate_skill(com)
+  File "d:\reprisitoriy\NRI\person_list\object.py", line 110, in locate_skill
+    n = Skills.open()
+  File "d:\reprisitoriy\NRI\person_list\object.py", line 71, in open
+    n = (open('./files/preim_name.txt', 'r', encoding='utf-8')).read().split(f'\n')
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: './files/preim_name.txt'
+
+
+ - Traceback (most recent call last):
+  File "d:\reprisitoriy\NRI\person_list\main.py", line 732, in info_locate
+    i = self.skill_locate(com)
+  File "d:\reprisitoriy\NRI\person_list\main.py", line 798, in skill_locate
+    i = Skills.locate_skill(com)
+  File "d:\reprisitoriy\NRI\person_list\object.py", line 110, in locate_skill
+    n = Skills.open()
+  File "d:\reprisitoriy\NRI\person_list\object.py", line 71, in open
+    n = (open('./files/preim_name.txt', 'r', encoding='utf-8')).read().split(f'\n')
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: './files/preim_name.txt'
+
+
+ - Traceback (most recent call last):
+  File "d:\reprisitoriy\NRI\person_list\main.py", line 732, in info_locate
+    i = self.skill_locate(com)
+  File "d:\reprisitoriy\NRI\person_list\main.py", line 798, in skill_locate
+    i = Skills.locate_skill(com)
+  File "d:\reprisitoriy\NRI\person_list\object.py", line 110, in locate_skill
+    n = Skills.open()
+  File "d:\reprisitoriy\NRI\person_list\object.py", line 71, in open
+    n = (open('./files/preim_name.txt', 'r', encoding='utf-8')).read().split(f'\n')
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: './files/preim_name.txt'
+
+
+ - Traceback (most recent call last):
+  File "d:\reprisitoriy\NRI\person_list\main.py", line 732, in info_locate
+    i = self.skill_locate(com)
+  File "d:\reprisitoriy\NRI\person_list\main.py", line 798, in skill_locate
+    i = Skills.locate_skill(com)
+  File "d:\reprisitoriy\NRI\person_list\object.py", line 110, in locate_skill
+    n = Skills.open()
+  File "d:\reprisitoriy\NRI\person_list\object.py", line 71, in open
+    n = (open('./files/preim_name.txt', 'r', encoding='utf-8')).read().split(f'\n')
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: './files/preim_name.txt'
+
+
+ - Traceback (most recent call last):
+  File "d:\reprisitoriy\NRI\person_list\main.py", line 732, in info_locate
+    i = self.skill_locate(com)
+  File "d:\reprisitoriy\NRI\person_list\main.py", line 798, in skill_locate
+    i = Skills.locate_skill(com)
+  File "d:\reprisitoriy\NRI\person_list\object.py", line 110, in locate_skill
+    n = Skills.open()
+  File "d:\reprisitoriy\NRI\person_list\object.py", line 71, in open
+    n = (open('./files/preim_name.txt', 'r', encoding='utf-8')).read().split(f'\n')
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: './files/preim_name.txt'
+
+
+ - Traceback (most recent call last):
+  File "d:\reprisitoriy\NRI\person_list\main.py", line 732, in info_locate
+    i = self.skill_locate(com)
+  File "d:\reprisitoriy\NRI\person_list\main.py", line 798, in skill_locate
+    i = Skills.locate_skill(com)
+  File "d:\reprisitoriy\NRI\person_list\object.py", line 110, in locate_skill
+    n = Skills.open()
+  File "d:\reprisitoriy\NRI\person_list\object.py", line 71, in open
+    n = (open('./files/preim_name.txt', 'r', encoding='utf-8')).read().split(f'\n')
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: './files/preim_name.txt'
+
+
