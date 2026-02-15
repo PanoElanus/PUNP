@@ -10,6 +10,7 @@ import re
 import random
 import traceback
 import sys
+import os
 
 from object import *
 
@@ -24,6 +25,7 @@ from max_prise import Ui_max_prise
 
 from show_window import Ui_info_window
 from invent_window import Ui_invent_window
+from skill_show import Ui_Skill_show
 
 
 
@@ -36,6 +38,10 @@ class MainWindow(QMainWindow):
         super().__init__()
         self.ui = Ui_PUNP()         # Создаем экземпляр класса из design.py
         self.ui.setupUi(self)       # Инициализируем интерфейс
+
+        # сбор данных
+        self.errors_file = open(r'./files/errors.txt', 'a', encoding='utf-8') 
+        self.work_bekap = open(r'./files/history.txt', 'w', encoding='utf-8')
 
         self.new_person()           # Создает нового персонажа
         self.skill_list = []        # Лист из навыков для окна поиска 
@@ -52,9 +58,8 @@ class MainWindow(QMainWindow):
 
         self._kegel = 10              # Значение текущего кегеля
         self.new_kegel(0)             # Ставит стандартный кегель
+        self.show_skill_count()       # Прячет skill_box
 
-        self.work_bekap = open(r'./files/history.txt', 'w', encoding='utf-8')
-        self.errors_file = open(r'./files/errors.txt', 'a', encoding='utf-8')
 
 
         # ДЕЙСТВИЯ В ЛИСТЕ
@@ -142,9 +147,11 @@ class MainWindow(QMainWindow):
         self.ui.action_cange_DMG.toggled.connect(self.cange_DMG)
         self.ui.action_weight.toggled.connect(self.show_weight)
         self.ui.action_preim_stat.toggled.connect(self.cange_prise_stat)
+        self.ui.show_skill_count.toggled.connect(self.show_skill_count)
 
         self.ui.action_info.toggled.connect(self.show_info)
         self.ui.action_invent.toggled.connect(self.show_invent)
+        self.ui.show_skill.triggered.connect(self.show_skill_ivent)
 
         # изменение значений
         self.ui.action_valuta.triggered.connect(self.set_valuta)
@@ -165,95 +172,23 @@ class MainWindow(QMainWindow):
             self.__OPEN = False
             self.opens()
 
-
-            def open(self):
-                file = QFileDialog.getOpenFileName(self, "Open file", self._URL, "(*.punp)")
-                # print(list(file)[0])
-                
-                if file == ('', ''): return False
-
-                self._URL = QFileDialog().directoryUrl().toString()
-                self.file = list(file)[0]
-                file = (open(file[0], 'r', encoding='utf-8')).read()
-
-
-                a = re.findall(r'.+[{][\S][^}]+[}]', file)
-                b = re.findall(r'.+[{][0-9A-zА-я ][]+[}]', file)
-
-                for n in a, b:
-                    for i in n:
-                        j = str(i).split(" = ")
-                        s = ''
-                        for n in range(len(j)-1):
-                            if n > 0 and j[-1] != j[n]: s += ' = '
-                            s += j[n+1]
-
-                        j[1] = s
-                        if j[1] == '{ }': j[1] = '{}'
-                        setattr(self.person, j[0], j[1].replace('{', '').replace('}', ''))
-
-                self.__OPEN = True
-                self.opens()
-
-                print(self.person.__dict__)
-
         except Exception as error:
             self.errors_file.write(f' - {traceback.format_exc()}\n\n')
-
-
-    def save(self):
-        # self.work_bekap.write(self.person.__dict__())
-
-        try:
-            if self.__OPEN == True:
-                file = self.file
-            else:
-                file = QFileDialog.getSaveFileName(self, "Save file", self._URL, "(*.punp)")
-                if file == ('', ''): return False
-
-            self._URL = QFileDialog().directoryUrl().toString()
-
-            keys = list(vars(self.person))
-            
-            self.person.inventary = self.ui.inventaty_list.toPlainText()
-            self.person.note1 = self.ui.notes_list.toPlainText()
-            self.person.note2 = self.ui.notes_list_2.toPlainText()
-            self.person.spel = self.ui.spel_list.toPlainText()
-
-            self.person.skill = self.ui.skills_list.toPlainText()
-            self.person.preim = self.ui.preim_list.toPlainText()
-            self.person.nedo = self.ui.nedo_list.toPlainText()
-            
-
-            if self.__OPEN == True:
-                file = open(file, 'w', encoding='utf-8')
-            else:
-                self.file = list(file)[0]
-                file = open(list(file)[0], 'w', encoding='utf-8')      
-                self.__OPEN = True
-
-
-            for i in keys:
-                setattr(self.person, i, str(getattr(self.person, i)).replace('{', '❴').replace('}','❵'))
-                if len(getattr(self.person, i)) == 0:
-                    infa = f'{i} = ' + '{ }' + f'\n'
-                else:
-                    infa = f'{i} = ' + '{' + str(getattr(self.person, i)) + '}' + f'\n'
-                file.write(infa)
-
-        except Exception as error:
-            self.errors_file.write(f' - {traceback.format_exc()}\n\n')
-
-
-    def save_as(self):
-        self.__OPEN = False
-        self.save()
 
 
     def open(self):
         try:
+            Save = self.save_cheak()
+            if not(Save):
+                reply = QtWidgets.QMessageBox.question(self, 'Сохранение персонажа', "Персонаж не был сохранен. Сохранить?", QtWidgets.QMessageBox.Yes | QtWidgets.QMessageBox.No | QtWidgets.QMessageBox.Cancel)
+                if reply == QtWidgets.QMessageBox.Yes:
+                    self.save()
+                if reply == QtWidgets.QMessageBox.Cancel:
+                    return False
+
+
+            self.__OPEN = False
             file = QFileDialog.getOpenFileName(self, "Open file", self._URL, "(*.punp)")
-            # print(list(file)[0])
             
             if file == ('', ''): return False
 
@@ -277,44 +212,122 @@ class MainWindow(QMainWindow):
                     if j[1] == '{ }': j[1] = '{}'
                     setattr(self.person, j[0], j[1].replace('{', '').replace('}', ''))
 
+
             self.__OPEN = True
             self.opens()
 
+            self.person.to_int()
+            self.save()
             print(self.person.__dict__)
+
 
         except Exception as error:
             self.errors_file.write(f' - {traceback.format_exc()}\n\n')
 
 
-    def start_open(self, file):
-        # file = QFileDialog.getOpenFileName(self, "Open file", self._URL, "(*.punp)")
-        # print(list(file)[0])
+    def open_as(self, file):
+        try:
+            self.__OPEN = False
+            print('file:', file)
+
+            self._URL = QFileDialog().directoryUrl().toString()
+            self.file = list(file)[0]
+            file = (open(file, 'r', encoding='utf-8')).read()
+            print('self._URL', self._URL)
+
+            a = re.findall(r'.+[{][\S][^}]+[}]', file)
+            b = re.findall(r'.+[{][0-9A-zА-я ][]+[}]', file)
+
+            for n in a, b:
+                for i in n:
+                    j = str(i).split(" = ")
+                    s = ''
+                    for n in range(len(j)-1):
+                        if n > 0 and j[-1] != j[n]: s += ' = '
+                        s += j[n+1]
+
+                    j[1] = s
+                    if j[1] == '{ }': j[1] = '{}'
+                    setattr(self.person, j[0], j[1].replace('{', '').replace('}', ''))
+
+
+            self.__OPEN = True
+            self.opens()
+
+            self.person.to_int()
+            self.save()
+            print(self.person.__dict__)
+
+
+        except Exception as error:
+            print(error)
+            self.errors_file.write(f' - {traceback.format_exc()}\n\n')
+
+
+    def save(self):
+        try:
+            self.person.to_int()
+
+            if self.__OPEN == True:
+                file = self.file
+            else:
+                file = QFileDialog.getSaveFileName(self, "Save file", self._URL, "(*.punp)")
+                if file == ('', ''): return False
+
+            self._URL = QFileDialog().directoryUrl().toString()
+
+            result = self.save_event()
+            
+            if self.__OPEN == True:
+                file = open(file, 'w', encoding='utf-8')
+            else:
+                self.file = list(file)[0]
+                file = open(list(file)[0], 'w', encoding='utf-8')      
+                self.__OPEN = True
+
         
-        # if file == ('', ''): return False
+            file.write(result)
+            print('- person was save')
 
-        self._URL = QFileDialog().directoryUrl().toString()
-        self.file = file
-        file = (open(file[0], 'r', encoding='utf-8')).read()
+        except Exception as error:
+            self.errors_file.write(f' - {traceback.format_exc()}\n\n')
 
 
-        a = re.findall(r'.+[{][\S][^}]+[}]', file)
-        b = re.findall(r'.+[{][0-9A-zА-я ][]+[}]', file)
+    def save_event(self):
+        # try:
+            keys = list(vars(self.person))
+            
+            self.person.inventary = self.ui.inventaty_list.toPlainText()
+            self.person.note1 = self.ui.notes_list.toPlainText()
+            self.person.note2 = self.ui.notes_list_2.toPlainText()
+            self.person.spel = self.ui.spel_list.toPlainText()
 
-        for n in a, b:
-            for i in n:
-                j = str(i).split(" = ")
-                s = ''
-                for n in range(len(j)-1):
-                    if n > 0 and j[-1] != j[n]: s += ' = '
-                    s += j[n+1]
+            self.person.skill = self.ui.skills_list.toPlainText()
+            self.person.preim = self.ui.preim_list.toPlainText()
+            self.person.nedo = self.ui.nedo_list.toPlainText()
 
-                j[1] = s
-                if j[1] == '{ }': j[1] = '{}'
-                setattr(self.person, j[0], j[1].replace('{', '').replace('}', ''))
+            result = ""
+            for i in keys:
+                setattr(self.person, i, str(getattr(self.person, i)).replace('{', '❴').replace('}','❵'))
+                if len(getattr(self.person, i)) == 0:
+                    infa = f'{i} = ' + '{ }' + f'\n'
+                else:
+                    if type(getattr(self.person, i)) != str and i != self.person.BS:
+                        infa = f'{i} = ' + '{' + str(int(getattr(self.person, i))) + '}' + f'\n'
+                    else:
+                        infa = f'{i} = ' + '{' + str(getattr(self.person, i)) + '}' + f'\n'
+                result += infa
 
-        self.__OPEN = True
-        self.opens()
+            return result
 
+        # except Exception as error:
+        #     self.errors_file.write(f' - {traceback.format_exc()}\n\n')
+
+
+    def save_as(self):
+        self.__OPEN = False
+        self.save()
+        
 
     def opens(self):
         try:
@@ -324,7 +337,7 @@ class MainWindow(QMainWindow):
             self.ui.person_name.setText(self.person.name)
 
             self.ui.ST_box.setValue(int(self.person.ST))
-            self.person.ST_prise = 0
+            # self.person.ST_prise = 0
             self.ui.DX_box.setValue(int(self.person.DX))
             self.ui.IQ_box.setValue(int(self.person.IQ))
             self.ui.HT_box.setValue(int(self.person.HT))
@@ -466,12 +479,13 @@ class MainWindow(QMainWindow):
             text += f'ИН {self.person.IQ} [{int(self.person.IQ_prise)}]        воля {self.person.WILL} [{int(self.person.WILL_prise)}]      восп {self.person.PER} [{int(self.person.PER_prise)}]\n'
             text += f'ЗД {self.person.HT} [{int(self.person.HT_prise)}]        ЕУ {self.person.FP_now}/{self.person.FP} [{int(self.person.FP_prise)}]\n\n'
         
-            text += f'        приймущества[{self.person.preim_prise}]:\n'
+            text += f'        преимущества[{self.person.preim_prise}]:\n'
             text += f'{self.ui.preim_list.toPlainText()}\n\n'
             text += f'        недостатки[{self.person.nedo_prise}]:\n'
             text += f'{self.ui.nedo_list.toPlainText()}\n\n'
             text += f'        умения[{self.person.skill_prise}]:\n'
             text += f'{self.ui.skills_list.toPlainText()}\n\n'
+
 
             if str(self.person.weight) == "True":
                 text += f'        Инвентарь [{self.person.now_weight}/{self.person.BL}]:\n'
@@ -479,17 +493,20 @@ class MainWindow(QMainWindow):
                 text += f'        Инвентарь:\n'
             text += f'{self.ui.inventaty_list.toPlainText()}\n\n'
 
-            text += f'        {self.person.note1_name}:\n'
-            text += f'{self.ui.notes_list.toPlainText()}\n\n'
+            if self.ui.notes_list.toPlainText() != "":
+                text += f'        {self.person.note1_name}:\n'
+                text += f'{self.ui.notes_list.toPlainText()}\n\n'
 
-            text += f'        {self.person.note2_name}:\n'
-            text += f'{self.ui.notes_list_2.toPlainText()}\n\n'
+            if self.ui.notes_list_2.toPlainText() != "":
+                text += f'        {self.person.note2_name}:\n'
+                text += f'{self.ui.notes_list_2.toPlainText()}\n\n'
 
-            if str(self.person.mag) == 'True':
-                text += f'        Заклинания [{self.person.spel_prise}]:\n'
-            else:
-                text += f'        Заметки:\n'
-            text += f'{self.ui.spel_list.toPlainText()}\n\n'
+            if self.ui.spel_list.toPlainText() != "":
+                if str(self.person.mag) == 'True':
+                    text += f'        Заклинания [{self.person.spel_prise}]:\n'
+                else:
+                    text += f'        Заметки:\n'
+                text += f'{self.ui.spel_list.toPlainText()}\n\n'
 
             # print(text)
             file.write(text)
@@ -513,6 +530,7 @@ class MainWindow(QMainWindow):
     # ЦЕНА ПЕРСОНАЖА
     def all_prise(self):
         self.ui.person_attrs.setText(f'[{int(self.person.prise)}/{int(self.person.max_prise)}]')
+        self.person.to_int()
 
     def skill_value(self):
         self.person.skill_prise = self.ui.skill_box.value()
@@ -544,7 +562,7 @@ class MainWindow(QMainWindow):
         self.ui.DMG_prise_label.setText(f'[{self.person.DMG}]')
         # self.ui.HP_prise_label.setText(f'[{self.person.HP_prise}]')
         self.ui.HP_box.setValue(int(self.person.HP))
-        self.person.ST_prise = int(self.ui.ST_box.value()**2/5)
+        self.person.ST_prise = int((self.ui.ST_box.value()-10)*10)
         self.weight_change()
 
         self.ui.HP_slider.setMaximum(self.person.HP)
@@ -566,9 +584,7 @@ class MainWindow(QMainWindow):
 
     def new_text_IQ(self):
         self.ui.IQ_prise_label.setText(f'[{self.person.main_atr_prise('IQ', self.ui.IQ_box.value())}]')
-        # self.ui.PER_prise_label.setText(f'[{int(self.person.PER_prise)}]')
         self.ui.PER_box.setValue(int(self.person.PER))
-        # self.ui.WILL_prise_label.setText(f'[{int(self.person.WILL_prise)}]')
         self.ui.WILL_box.setValue(int(self.person.WILL))
 
         self.all_prise()
@@ -580,10 +596,7 @@ class MainWindow(QMainWindow):
         self.ui.HT_prise_label.setText(f'[{self.person.main_atr_prise('HT', self.ui.HT_box.value())}]')
         self.ui.FP_prise_label.setText(f'[{int(self.person.FP_prise)}]')
         self.ui.FP_box.setValue(int(self.person.FP))
-        # self.ui.BS_prise_label.setText(f'[{int(self.person.BS_prise)}]')
         self.ui.BS_box.setValue(self.person.BS)
-        # self.ui.MOVE_prise_label.setText(f'[{int(self.person.MOVE_prise)}]')
-        # self.ui.MOVE_box.setValue(int(self.person.MOVE))
 
         self.ui.FP_slider.setMaximum(int(self.person.FP))
         self.person.FP_now = int(FP_now + (self.person.FP - FP))
@@ -598,7 +611,6 @@ class MainWindow(QMainWindow):
 
     def new_text_BS(self):
         self.ui.BS_prise_label.setText(f'[{self.person.reset_atr_prise('BS', self.ui.BS_box.value())}]')
-        # self.ui.MOVE_prise_label.setText(f'[{self.person.reset_atr_prise('MOVE', self.ui.MOVE_box.value())}]')
         self.person.MOVE = int(self.person.BS//1 + self.person.MOVE_prise/5)
         self.ui.MOVE_box.setValue(self.person.MOVE)
 
@@ -984,6 +996,15 @@ class MainWindow(QMainWindow):
     def cange_prise_stat(self):
         self.preim_stat = not(self.preim_stat)
 
+    def show_skill_count(self):
+        if self.ui.show_skill_count.isChecked():
+            self.ui.skill_box.show()
+            self.ui.preim_box.show()
+            self.ui.nedo_box.show()
+        else:
+            self.ui.skill_box.hide()
+            self.ui.preim_box.hide()
+            self.ui.nedo_box.hide()
 
     # НЕДОСТАТКИ
     def new_nedo(self):
@@ -1201,7 +1222,6 @@ class MainWindow(QMainWindow):
                 self.ui.inventary_label.hide()
                 self.ui.weight_box.hide()
                 self.ui.weight_label.hide()
-                self.ui.weight_button.hide()
 
                 self.invent_name.show()
             else:
@@ -1218,6 +1238,14 @@ class MainWindow(QMainWindow):
         try:
             self.dice_window = Dice_form()
             self.dice_window.show()
+        except Exception as error:
+            self.errors_file.write(f' - {traceback.format_exc()}\n\n')
+
+    # вызывает окно с описаниями навыков
+    def show_skill_ivent(self):
+        try:
+            self.show_skill_ivent_window = Skill_show_form()
+            self.show_skill_ivent_window.show()
         except Exception as error:
             self.errors_file.write(f' - {traceback.format_exc()}\n\n')
 
@@ -1304,11 +1332,10 @@ class MainWindow(QMainWindow):
                         setattr(self.person, f'{atr_name[num]}', getattr(self.person, f'{atr_name[num]}') + prise//atr_prise_list[num]*0.25)
                     else:
                         setattr(self.person, f'{atr_name[num]}', getattr(self.person, f'{atr_name[num]}') + prise//atr_prise_list[num])
-                    # print(atr_prise, atr_name[num], atr_prise//atr_prise_list[num], prise)
+
             
             self.person.to_int()
             
-            # print(self.person.skill_list, self.person.preim_list)
             nedo = self.ui.nedo_list.toPlainText()
 
             self.opens()
@@ -1328,13 +1355,10 @@ class MainWindow(QMainWindow):
 
     def rand_skill(self, skill_prise):
         try:
-            # self.person.to_int()
             file = (open('./files/preim_name.txt', 'r', encoding='utf-8')).read().split('\n')[1].split(', ')
-            # max_prise = self.ui.preim_box.maximum()
             skill = []
-            # print('- - - - - - -  - - -')
             n, i = 0, 0
-            while skill_prise > 0 and i < len(file)//3*2:# and skill_prise < max_prise:
+            while skill_prise > 0 and i < len(file)//3*2:
                 i += 1
                 number = random.randint(0, len(file)-1)
                 skill.append(file[number])
@@ -1345,7 +1369,6 @@ class MainWindow(QMainWindow):
                     prise = random.randint(1, 16)
                     while skill_prise - prise < 0: prise = random.randint(1, 16)
                 skill_prise -= prise
-                # print(f'{i}/{len(file)//3*2}', skill[n], skill_prise, skill_prise+prise, prise)
 
                 if skill_prise < 0:
                     skill_prise += prise
@@ -1364,21 +1387,16 @@ class MainWindow(QMainWindow):
 
     def rand_preim(self, preim_prise):
         try:
-            # self.person.to_int()
             file = (open('./files/preim_name.txt', 'r', encoding='utf-8')).read().split('\n')[0].split(', ')
             preim = []
-            # max_prise = self.ui.preim_box.maximum()
 
             n, i = 0, 0
-            while preim_prise > 0 and i < len(file)//3*2:# and preim_prise < max_prise:
+            while preim_prise > 0 and i < len(file)//3*2:
                 i += 1
                 number = random.randint(0, len(file)-1)
                 preim.append(file[random.randint(0, len(file)-1)])
                 file.pop(number)
-                
-                # while preim.count(preim[-1]) != 1:
-                #     preim.pop(n)
-                #     preim.append(file[random.randint(0, len(file)-1)])
+            
         
                 prise_num = preim[n].split(': ')[1].split(',')[random.randint(0, len(preim[n].split(': ')[1].split(','))-1)].replace('[', '').replace(']', '')    
                 if prise_num.count('+') > 0:
@@ -1392,10 +1410,8 @@ class MainWindow(QMainWindow):
                     if prise_num.count('+') > 0:
                         prise_num = int(prise_num.replace('+', '')) * random.randint(0, 10)
                     prise = int(prise_num)
-                    # print(prise)
                     if num > 3: break
                 
-                # print(f'{i}/{len(file)//3*2}', preim_prise, prise, preim[n])
                 
                 preim_prise -= prise
                 if preim_prise < 0:
@@ -1415,7 +1431,6 @@ class MainWindow(QMainWindow):
     
     def rand_nedo(self):
         try:
-            # self.person.to_int()
             file = (open('./files/preim_name.txt', 'r', encoding='utf-8')).read().split('\n')[2].split(', ')
 
             nedo_count = random.randint(0, 10)
@@ -1466,7 +1481,7 @@ class MainWindow(QMainWindow):
         max_prise = self.person.max_prise
         self.new_person()
         self.person.max_prise = max_prise
-        self.rand_nedo()#self.person.max_prise)
+        self.rand_nedo()
 
     def rand_atrs(self):
         max_prise = self.person.max_prise
@@ -1528,53 +1543,81 @@ class MainWindow(QMainWindow):
                 font = QtGui.QFont()
                 font.setPointSize(int(self._kegel))
                 
-                self.ui.skills_list.setFont(font)
-                self.ui.preim_list.setFont(font)
-                self.ui.nedo_list.setFont(font)
+                #normal
+                name = [self.ui.skills_list, self.ui.preim_list, self.ui.nedo_list, self.ui.inventaty_list, self.ui.notes_list, self.ui.notes_list_2, self.ui.spel_list, self.ui.skill_browse, self.ui.person_name, self.ui.player_name, self.ui.person_attrs, self.ui.spel_atrs, self.ui.weight_label, self.ui.skill_atrs, self.ui.preim_atrs, self.ui.nedo_atrs, self.ui.ST_prise_label, self.ui.DX_prise_label, self.ui.IQ_prise_label, self.ui.HP_prise_label, self.ui.HT_prise_label, self.ui.BS_prise_label, self.ui.HP_prise_label, self.ui.WILL_prise_label, self.ui.FP_prise_label, self.ui.DMG_prise_label, self.ui.MOVE_prise_label, self.ui.PER_prise_label, self.ui.new_skill, self.ui.new_nedo, self.ui.new_preim, self.ui.spel_box, self.ui.money_box, self.ui.weight_box, self.ui.new_nedo_box, self.ui.new_skill_box, self.ui.new_preim_box, self.ui.nedo_box, self.ui.skill_box, self.ui.preim_box, self.ui.ST_box, self.ui.DX_box, self.ui.IQ_box, self.ui.HP_box, self.ui.HT_box, self.ui.BS_box, self.ui.HP_box, self.ui.WILL_box, self.ui.FP_box, self.ui.DMG_box, self.ui.MOVE_box, self.ui.PER_box, self.ui.HP_value, self.ui.FP_value, self.ui.skill_show, self.ui.skill_show_button, self.ui.person_skill_show, self.ui.person_nedo_show, self.ui.person_preim_show, self.ui.person_skill_show_button, self.ui.person_preim_show_button, self.ui.person_nedo_show_button, self.ui.new_skill_button, self.ui.new_preim_button, self.ui.new_nedo_button]
+                for i in name:
+                    i.setFont(font)
+            
+                #bold
+                font.setBold(True)
 
-                self.ui.inventaty_list.setFont(font)
-                self.ui.notes_list.setFont(font)
-                self.ui.notes_list_2.setFont(font)
-                self.ui.spel_list.setFont(font)
+                name = [self.ui.name, self.ui.player, self.ui.ST_label, self.ui.DX_label, self.ui.IQ_label, self.ui.HP_label, self.ui.HT_label, self.ui.BS_label, self.ui.HP_label, self.ui.WILL_label, self.ui.FP_label, self.ui.DMG_label, self.ui.MOVE_label, self.ui.PER_label, self.ui.inventary_label, self.ui.notes_label, self.ui.notes_label_2, self.ui.spel_label, self.ui.nedo_label, self.ui.preim_label, self.ui.skill_label, self.ui.money_label]
+                for i in name:
+                    i.setFont(font)
+                    
+                    
+        
 
         except Exception as error:
             self.errors_file.write(f' - {traceback.format_exc()}\n\n')
 
-    # увеличивает кегель выделенного текста
+    # увеличивает кегель текста
     def plus(self):
         self.new_kegel(1)
         
-    # уменьшает кегель выделенного текста
+    # уменьшает кегель текста
     def minus(self):
         self.new_kegel(-1)
-
-    # def bold(self):
-    #     pass
-
-    # def italic(self):
-    #     pass
-
-    # def undreline(self):
-    #     pass
-
-    # def strikout(self):
-    #     pass
-
-
-
-
-    # НЕДОДЕЛКИ
-    def button_best_time(self):
-        self.info = 'Будет работать в лучшие времена...'
-        self.new_info()
-
 
 
 
     # ЗАКРЫТИЕ ПРОГРАММЫ
+    def save_cheak(self):
+        try:
+            Save = False
+
+            if self.person.__dict__ == Attribute().__dict__:
+                Save = True
+
+            elif self.__OPEN == True:
+                file = self.file
+                result = self.save_event()
+                
+
+                save_file = open(file, 'r', encoding='utf-8')
+                save_file = save_file.read()
+
+                print(result, '\n', save_file, sep='')
+                print(len(result), len(save_file))
+                if save_file == result:
+                    print('- file was saved')
+                    Save = True
+                    
+            return Save
+
+        except Exception as error:
+            self.errors_file.write(f' - {traceback.format_exc()}\n\n')
+
+
     def closeEvent(self, event):
+        Save = self.save_cheak()
+
+        if not(Save):
+            reply = QtWidgets.QMessageBox.question(self, 'Сохранение персонажа', "Персонаж не был сохранен. Сохранить?", QtWidgets.QMessageBox.Yes | QtWidgets.QMessageBox.No | QtWidgets.QMessageBox.Cancel)
+            if reply == QtWidgets.QMessageBox.Yes:
+                self.save()
+                print('- list is saved')
+            elif reply == QtWidgets.QMessageBox.No:
+                print('ну и ладно')
+            else:
+                event.ignore()
+
         self.work_bekap.close()
         QApplication.closeAllWindows()
+
+
+
+
 
 
 
@@ -1603,8 +1646,6 @@ class Skill_form(QtWidgets.QWidget):
 
     def show_one_skill(self):
         j = self.ui.listWidget.currentRow()
-        # if window.info_true:
-        #     window.info_name.ui.skill_show.setText(window.skill_list[j])
         text = window.ui.skill_show.text()
         window.ui.skill_show.setText(window.skill_list[j])
         window.info_locate(window.skill_list[j])
@@ -1735,8 +1776,6 @@ class Max_prise_form(QtWidgets.QWidget):
         self.ui.buttonBox.accepted.connect(self.text)
         self.ui.buttonBox.rejected.connect(self.canel)
 
-        # self.ui.lineEdit.returnPressed.connect(self.text)
-        # self.ui.
 
 
     def text(self):
@@ -1796,7 +1835,6 @@ class Info_form(QtWidgets.QWidget):
         
 
 
-
 class Invent_form(QtWidgets.QWidget):
     def __init__(self, parent=None):
         super(Invent_form, self).__init__(parent)
@@ -1812,7 +1850,6 @@ class Invent_form(QtWidgets.QWidget):
         self.show_weight()
 
         self.ui.back_button.clicked.connect(self.back)
-        self.ui.weight_button.clicked.connect(self.weight_manage)
         self.ui.weight_box.valueChanged.connect(self.weight_change)
 
         self.ui.textEdit.textChanged.connect(self.new_invent)
@@ -1846,44 +1883,125 @@ class Invent_form(QtWidgets.QWidget):
         
         if window.person.weight:
             self.ui.weight_box.show()
-            self.ui.weight_button.show()
+            # self.ui.weight_button.show()
             self.ui.weight_label.show()
         else:
             self.ui.weight_box.hide()
-            self.ui.weight_button.hide()
+            # self.ui.weight_button.hide()
             self.ui.weight_label.hide()
 
 
     def cange_weight(self):
         self.ui.weight_box.value()
 
-    def weight_manage(self):
-        window.weight_manage()
+    # def weight_manage(self):
+    #     window.weight_manage()
 
 
 
+class Skill_show_form(QtWidgets.QWidget):
+    def __init__(self, parent=None):
+        super(Skill_show_form, self).__init__(parent)
+        self.ui = Ui_Skill_show()
+        self.ui.setupUi(self)
 
+        self.information_window = Ui_Skill_show() # если передать родителя, и установить Modality = True, окно будет модальным
+
+        self.ui.comboBox.currentTextChanged.connect(self.change_skill)
+        self.change_skill()
+
+        self.ui.back.clicked.connect(self.back)
+        self.ui.next.clicked.connect(self.next)
+        # self.ui.
+   
+
+    def change_skill(self):
+        self.i = 0
+        if self.ui.comboBox.currentText() == 'Умения': f = Skills(self.i)
+        elif self.ui.comboBox.currentText() == 'Преимущества': f = Preim(self.i)
+        else: f = Nedo(self.i)
+
+        self.max_number = f.max_count
+        self.change_skill_show(self.i)
+
+
+    def change_skill_show(self, i):
+        try:
+            if self.ui.comboBox.currentText() == 'Умения':
+                f = Skills(i)
+                # self.info = f'Умение\n{f.show_skill()}'
+                self.info = f.show_skill()
+                
+            elif self.ui.comboBox.currentText() == 'Преимущества':
+                f = Preim(i)
+                # self.info = f'Преимущество\n{f.show_preim()}'
+                self.info = f.show_preim()
+                
+            else:
+                f = Nedo(i)
+                # self.info = f'Недостаток\n{f.show_nedo()}'
+                self.info = f.show_nedo()
+
+            self.ui.text_edit.setPlainText(self.info)
+
+        except Exception as error:
+            window.errors_file.write(f' - {traceback.format_exc()}\n\n')
+
+
+    def back(self):
+        if 0 < self.i:
+            print(self.i)
+            self.i -= 1
+            self.change_skill_show(self.i)
+
+    def next(self):
+        if self.i < self.max_number:
+            self.i += 1
+            self.change_skill_show(self.i)
+
+
+
+# ЗАПУСК ОКНА
 try:
+    file_path = os.path.abspath(__file__)
+    if len(sys.argv) > 1:
+        file_path = sys.argv[1]
+    
+    if getattr(sys, 'frozen', False) and file_path[-3:] != '.py':
+        application_path = os.path.dirname(sys.executable)
+        Open = True
+        print(getattr(sys, 'frozen', False), 'file +')
 
+    elif file_path[-3:] != '.py':
+        application_path = os.path.dirname(sys.executable)
+        Open = False
+        print(getattr(sys, 'frozen', False), 'file -')
+
+    else:
+        application_path = os.path.dirname(os.path.abspath(__file__))
+        Open = False
+        print(getattr(sys, 'frozen', False), 'file -py')
+
+    application_path = application_path.replace(r'\_internal', '')
+    print('file_path:', file_path)
+    print('application_path:', application_path)
+
+    os.chdir(application_path)
     app = QApplication(sys.argv)
     window = MainWindow()
 
     app.setWindowIcon(QtGui.QIcon('/icon/icon.ico'))
     app.setStyle('Fusion')
 
+    if Open == True:
+        window.open_as(file_path)
+    
     window.show()
-
-    try:
-        for param in sys.argv:
-            print(param)
-        window.start_open(param)
-
-    except Exception as error:
-        print(error)
-
     sys.exit(app.exec())
 
+
 except Exception as error:
+    print('f')
     try:
         file = open('./files/errors.txt', 'a', encoding='utf-8')
         # file.write(f' - {repr(error)}\n')

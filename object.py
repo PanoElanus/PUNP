@@ -1,7 +1,4 @@
 import pandas as pd
-import re
-import random
-import os
 from numpy import float64, int64
 # from asciimatics.screen import Screen
 
@@ -12,7 +9,7 @@ def sign(x):
 
 
 class Skills():
-    __slots__ = ('name', 'eng_name', 'skill', 'standart', 'mod', 'descript',)
+    __slots__ = ('name', 'eng_name', 'skill', 'standart', 'mod', 'descript', 'max_count',)
 
     def __init__(self, n):
         file = open('./files/skil.txt', 'r', encoding='utf-8')
@@ -20,6 +17,8 @@ class Skills():
         x = str(file)
         x = x.split(r"¯\_(ツ)_/¯")
         i = x[n].split(f'\n')
+        print('+')
+        self.max_count = len(x)
 
         self.name = i[1]
         self.eng_name = i[2]
@@ -27,6 +26,10 @@ class Skills():
         # self.standart = None
         # self.mod = None
 
+        # skill_discripteon = ''
+        # for j in i[1:-1]:
+        #     skill_discripteon += f'{j}\n'
+        # self.skill_discripteon = skill_discripteon
         
         if (i[3].split(' '))[0] == 'См.':
             self.descript = i[3:-1]
@@ -43,10 +46,11 @@ class Skills():
             else:
                 descript = ''
                 for j in i[5:len(i)-1]:
-                    descript += j
+                    descript += f'{j}\n'
                 self.descript = descript
 
     def show_skill(self):
+        # print('+')
         a = (f'{self.name}\n{self.eng_name}')
         
         if hasattr(self, 'skill') and hasattr(self, 'standart'):
@@ -55,8 +59,10 @@ class Skills():
 
         if hasattr(self, 'mod'):
             a += (f'\n{self.mod}')
-
+        # print(a)
+        # print(self.skill_discripteon)
         return a
+        # return self.skill_discripteon
 
 
     def show_atr(self, atr):
@@ -208,11 +214,12 @@ class Skills():
 
 
 class Preim():
-    __slots__ = ('name', 'eng_name', 'preim', 'descript', 'all_preim')
+    __slots__ = ('name', 'eng_name', 'preim', 'descript', 'all_preim', 'max_count',)
 
     def __init__(self, n):
         file = (open('./files/preim.txt', 'r', encoding='utf-8')).read().split(r"¯\_(ツ)_/¯")
         i = file[n].split(f'\n')
+        self.max_count = len(file)
 
         
         self.all_preim = file[n][1:len(file[n])-1]
@@ -337,11 +344,12 @@ class Preim():
 
 
 class Nedo():
-    __slots__ = ('name', 'eng_name', 'nedo', 'descript', 'all_nedo')
+    __slots__ = ('name', 'eng_name', 'nedo', 'descript', 'all_nedo', 'max_count',)
 
     def __init__(self, n):
         file = (open('./files/nedo.txt', 'r', encoding='utf-8')).read().split(r"¯\_(ツ)_/¯")
         i = file[n].split(f'\n')
+        self.max_count = len(file)
 
         
         self.all_nedo = file[n][1:len(file[n])-1]
@@ -454,40 +462,40 @@ class Nedo():
 class Attribute():
     def __init__(self, name = "", ST=10, DX=10, IQ=10, HT=10, max = 100):
         self.name = name
-        self.max_prise = max
+        self.max_prise: int = max
         self.player = ''
         
         # основные атрибуты
-        self.ST = ST
-        self.DX = DX
-        self.IQ = IQ
-        self.HT = HT
+        self.ST: int = ST
+        self.DX: int = DX
+        self.IQ: int = IQ
+        self.HT: int = HT
 
         # вычисление стоимости
-        self.ST_prise = (ST - 10)*10 # СИЛ
-        self.DX_prise = (DX - 10)*20 # ЛОВ
-        self.IQ_prise = (IQ - 10)*20 # ИНТ
-        self.HT_prise = (HT - 10)*10 # ЗД
+        self.ST_prise: int = (ST - 10)*10 # СИЛ
+        self.DX_prise: int = (DX - 10)*20 # ЛОВ
+        self.IQ_prise: int = (IQ - 10)*20 # ИНТ
+        self.HT_prise: int = (HT - 10)*10 # ЗД
 
         # вычисление полной стоимости
-        self.nedo_prise = 0
-        self.skill_prise = 0
-        self.preim_prise = 0
-        self.spel_prise = 0
-        self.bonus_prise = 0
-        self.prise = self.ST_prise + self.DX_prise + self.IQ_prise + self.HT_prise
-        self.main_praise = self.prise
+        self.nedo_prise: int = 0
+        self.skill_prise: int = 0
+        self.preim_prise: int = 0
+        self.spel_prise: int = 0
+        self.bonus_prise: int = 0
+        self.prise: int = self.ST_prise + self.DX_prise + self.IQ_prise + self.HT_prise
+        self.main_praise: int = self.prise
 
 
         # вторичные атрибуты
         self.DMG = Attribute.thrust_dmg(ST) + '/' + Attribute.swing_dmg(ST)
-        self.BL = int(ST**2/5)
-        self.HP = ST                # ±2 очка за ±1 ЕЖ
-        self.FP = HT                # ±3 очков за ±1 ЕУ 
-        self.WILL = IQ              # ±5 очков за ±1 Воли
-        self.PER = IQ               # ±5 очков за ±1 Восп
+        self.BL: int = int(ST**2/5)
+        self.HP: int = ST                # ±2 очка за ±1 ЕЖ
+        self.FP: int = HT                # ±3 очков за ±1 ЕУ 
+        self.WILL: int = IQ              # ±5 очков за ±1 Воли
+        self.PER: int = IQ               # ±5 очков за ±1 Восп
         self.BS = (HT + DX)/4       # ±5 очков за ±0,25 к БС
-        self.MOVE = int(self.BS//1)      # ±5 очков за ±1 ярд/с
+        self.MOVE: int = int(self.BS//1)      # ±5 очков за ±1 ярд/с
 
         self.text_name()
         self.text_prise()
